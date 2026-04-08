@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rayver R. Rodiel</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:      #F5F2ED;
+      --ink:     #1A1814;
+      --muted:   #7A746C;
+      --accent:  #C0392B;
+      --line:    #D8D3CB;
+      --white:   #FDFCFA;
+      --serif:   'DM Serif Display', Georgia, serif;
+      --sans:    'DM Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 5%;
+    }
+    .nav-name {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--ink);
+      letter-spacing: .01em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: .85rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: .03em;
+      transition: color .15s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* HERO */
+    #hero {
+      padding: 7rem 5% 5rem;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 2rem;
+    }
+    .hero-label {
+      font-size: .75rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      line-height: .95;
+      color: var(--ink);
+      margin-bottom: 1.8rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-desc {
+      max-width: 420px;
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .hero-meta {
+      text-align: right;
+      padding-bottom: .4rem;
+    }
+    .hero-meta p {
+      font-size: .78rem;
+      color: var(--muted);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      line-height: 2;
+    }
+    .hero-meta strong { color: var(--ink); font-weight: 500; }
+
+    /* SECTIONS */
+    section { padding: 5rem 5%; border-bottom: 1px solid var(--line); scroll-margin-top: 70px; }
+    section:last-of-type { border-bottom: none; }
+    #hero { scroll-margin-top: 0; }
+
+    .section-header {
+      display: flex; align-items: baseline; gap: 1rem;
+      margin-bottom: 3.5rem;
+    }
+    .section-num {
+      font-size: .72rem;
+      color: var(--muted);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      min-width: 2rem;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    /* ABOUT */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 5rem;
+      align-items: start;
+    }
+    .about-text p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-table { width: 100%; }
+    .about-table tr { border-bottom: 1px solid var(--line); }
+    .about-table tr:last-child { border-bottom: none; }
+    .about-table td {
+      padding: .85rem 0;
+      font-size: .9rem;
+      vertical-align: top;
+    }
+    .about-table td:first-child {
+      color: var(--muted);
+      width: 40%;
+      font-size: .78rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      padding-right: 1rem;
+    }
+    .about-table td:last-child { color: var(--ink); font-weight: 500; }
+
+    /* SKILLS */
+    .skills-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0;
+    }
+    .skill-row {
+      padding: 1.4rem 0;
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      padding-right: 2rem;
+      padding-left: 1rem;
+    }
+    .skill-row:nth-child(3n) { border-right: none; }
+    .skill-name {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: .2rem;
+    }
+    .skill-level {
+      font-size: .78rem;
+      color: var(--muted);
+      letter-spacing: .04em;
+    }
+
+    /* PROJECTS */
+    .project-item {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      gap: 2rem;
+      align-items: start;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .project-item:first-child { border-top: 1px solid var(--line); }
+    .project-num {
+      font-family: var(--serif);
+      font-size: 2rem;
+      color: var(--line);
+      line-height: 1;
+      padding-top: .15rem;
+    }
+    .project-title {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      color: var(--ink);
+      margin-bottom: .5rem;
+      line-height: 1.2;
+    }
+    .project-desc {
+      font-size: .9rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 480px;
+    }
+    .project-tag {
+      display: inline-block;
+      font-size: .7rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: .3rem .7rem;
+      margin-top: 1rem;
+    }
+    .project-link-col { padding-top: .3rem; }
+    .project-link {
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: .04em;
+      white-space: nowrap;
+      border-bottom: 1px solid transparent;
+      transition: border-color .15s;
+    }
+    .project-link:hover { border-color: var(--accent); }
+    .coming-soon {
+      font-size: .8rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* CONTACT */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-intro {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .contact-item:first-of-type { border-top: 1px solid var(--line); }
+    .contact-label {
+      font-size: .75rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .contact-val {
+      font-size: .9rem;
+      color: var(--ink);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color .15s;
+    }
+    .contact-val:hover { border-color: var(--ink); }
+
+    /* FORM */
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block;
+      font-size: .75rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .5rem;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: var(--white);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: .95rem;
+      padding: .8rem 1rem;
+      outline: none;
+      transition: border-color .15s;
+      resize: none;
+      border-radius: 0;
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--ink); }
+    .form-group textarea { min-height: 110px; }
+    .btn-send {
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--sans);
+      font-size: .85rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      padding: .85rem 2.2rem;
+      border: none;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .btn-send:hover { background: var(--accent); }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 5%;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-copy { font-size: .8rem; color: var(--muted); }
+    .footer-right { font-size: .8rem; color: var(--muted); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-meta { text-align: left; }
+      .about-layout,
+      .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .project-item { grid-template-columns: 50px 1fr; }
+      .project-link-col { grid-column: 2; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-name">Rayver R. Rodiel</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div>
+      <p class="hero-label">E-Portfolio</p>
+      <h1 class="hero-title">Rayver<br><em>Rodiel</em></h1>
+      <p class="hero-desc">
+        ICT 11 student learning to build things for the web —
+        one line of HTML and CSS at a time.
+      </p>
+    </div>
+    <div class="hero-meta">
+      <p><strong>Grade Level</strong><br>ICT 11</p>
+      <p style="margin-top:1.2rem"><strong>Specialization</strong><br>Web Development</p>
+      <p style="margin-top:1.2rem"><strong>Status</strong><br>Student</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About Me</h2>
+    </div>
+    <div class="about-layout">
+      <div class="about-text">
+        <p>
+          Hi, I'm Rayver R. Rodiel — an ICT 11 student with a genuine interest in
+          web development and how the internet works behind the scenes.
+        </p>
+        <p>
+          I'm currently learning HTML and CSS, building my foundation one project
+          at a time. I enjoy the process of turning ideas into something you can
+          actually open in a browser.
+        </p>
+        <p>
+          My goal is to keep improving my skills and eventually create websites
+          that are both functional and well-designed.
+        </p>
+      </div>
+      <table class="about-table">
+        <tr>
+          <td>Full Name</td>
+          <td>Rayver R. Rodiel</td>
+        </tr>
+        <tr>
+          <td>Course</td>
+          <td>ICT 11</td>
+        </tr>
+        <tr>
+          <td>Field</td>
+          <td>Web Development</td>
+        </tr>
+        <tr>
+          <td>Email</td>
+          <td>rodielrayver@gmail.com</td>
+        </tr>
+        <tr>
+          <td>Available</td>
+          <td>Yes</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Skills</h2>
+    </div>
+    <div class="skills-list">
+      <div class="skill-row">
+        <div class="skill-name">HTML</div>
+        <div class="skill-level">Structure &amp; Markup</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name">CSS</div>
+        <div class="skill-level">Styling &amp; Layout</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name">JavaScript</div>
+        <div class="skill-level">Web Interactivity</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name">PHP</div>
+        <div class="skill-level">Server-side Scripting</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name">Java Programming</div>
+        <div class="skill-level">Object-oriented Programming</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name">Database Management</div>
+        <div class="skill-level">Data storage &amp; queries</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Education</h2>
+    </div>
+    <div class="project-item">
+      <div class="project-num">01</div>
+      <div>
+        <h3 class="project-title">Baguio City National Science High School</h3>
+        <p class="project-desc">Baguio City, Benguet &middot; Philippines</p>
+        <table class="about-table" style="margin-top:1rem; max-width:420px">
+          <tr><td>Level</td><td>Grade 11 &middot; Senior High School</td></tr>
+          <tr><td>School Year</td><td>2025&ndash;2026</td></tr>
+          <tr><td>Strand</td><td>ICT &middot; Information &amp; Communications Technology</td></tr>
+          <tr><td>Status</td><td>Currently Enrolled</td></tr>
+        </table>
+      </div>
+      <div class="project-link-col">
+        <span class="coming-soon">SY 2025&ndash;2026</span>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- HOBBIES -->
+  <section id="hobbies">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Hobbies</h2>
+    </div>
+    <div class="project-item">
+      <div class="project-num">🏀</div>
+      <div>
+        <h3 class="project-title">Basketball</h3>
+        <p class="project-desc">
+          I enjoy playing basketball in my free time. It keeps me active,
+          teaches teamwork, and helps me stay focused and competitive.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Get in Touch</h2>
+    </div>
+    <div class="contact-layout">
+      <div>
+        <p class="contact-intro">
+          Feel free to reach out whether it's about a project,
+          a question, or just to connect.
+        </p>
+        <div class="contact-item">
+          <span class="contact-label">Email</span>
+          <a href="mailto:rodielrayver@gmail.com" class="contact-val">rodielrayver@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Facebook</span>
+          <a href="https://www.facebook.com/rayver.rodiel" target="_blank" class="contact-val">Rayver R. Rodiel</a>
+        </div>
+      </div>
+      <div>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Juan dela Cruz"/>
+        </div>
+        <div class="form-group">
+          <label>Your Email</label>
+          <input type="email" placeholder="juan@email.com"/>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Your message here..."></textarea>
+        </div>
+        <button class="btn-send">Send Message</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-copy">© 2025 Rayver R. Rodiel — All rights reserved.</span>
+    <span class="footer-right">ICT 11 · Web Development</span>
+  </footer>
+
+</body>
+</html>
